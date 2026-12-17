@@ -8,10 +8,7 @@ import java.util.Set;
 /**
  * An email storage class using a Set to guarantee uniqueness.
  *
- * Task 1 (Issue #1):
- * Complete addEmail(), hasEmail(), and displayEmails().
- *
- * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
+ * @author mdixon
  */
 public class EmailStore {
 
@@ -21,45 +18,50 @@ public class EmailStore {
     private final Set<String> emailAddresses = new HashSet<>();
 
     /**
-     * Adds the given email to the store.
+     * Adds an email address to the store.
      *
-     * @param email the email address to be added
-     * @return true if the email was added, false if duplicate or null/blank
+     * @param email the email address to add
+     * @return true if added successfully, false if null, blank,
+     *         or already exists
      */
     public boolean addEmail(String email) {
 
+        // Reject null or blank email addresses
         if (email == null || email.trim().isEmpty()) {
             return false;
         }
 
+        // HashSet prevents duplicate email addresses
         return emailAddresses.add(email);
     }
 
     /**
-     * Checks if the given email address is currently stored.
+     * Checks whether an email address exists in the store.
      *
-     * @param email the email address to be checked
-     * @return true if the email address is present, else false
+     * @param email the email address to check
+     * @return true if the email exists, otherwise false
      */
     public boolean hasEmail(String email) {
         return emailAddresses.contains(email);
     }
 
     /**
-     * Returns an unmodifiable view of stored email addresses.
+     * Returns an unmodifiable view of the stored email addresses.
      *
-     * @return set of stored emails
+     * @return an unmodifiable Set of email addresses
      */
     public Set<String> getEmailAddresses() {
         return Collections.unmodifiableSet(emailAddresses);
     }
 
     /**
-     * Displays all of the stored emails to System.out.
+     * Displays all stored email addresses.
      */
     public void displayEmails() {
 
-        System.out.println("\nStored email addresses :\n----------------------\n");
+        System.out.println(
+                "\nStored email addresses :\n----------------------\n"
+        );
 
         for (String email : emailAddresses) {
             System.out.println(email);
